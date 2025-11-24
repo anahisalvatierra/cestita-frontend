@@ -1,0 +1,14 @@
+<!-- src/app/components/user-location-map/user-location-map.html -->
+<div class="map-page">
+  <h2>📍 Encuentra productores cerca de ti</h2>
+
+  <div class="map-container">
+    <!-- 🗺️ MAPA DE GOOGLE - SIMPLE Y SIN ERRORES -->
+    <google-map
+      height="500px"
+      width="100%"
+      [zoom]="13"
+      [center]="{ lat: -17.3895, lng: -66.1547 }"
+    ></google-map>
+  </div>
+</div>

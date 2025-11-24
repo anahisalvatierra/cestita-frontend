@@ -1,0 +1,12 @@
+<div class="profile-container">
+  <h1>Mi Perfil</h1>
+  @if (user) {
+    <div class="user-card">
+      <h2>{{ user.name }}</h2>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Rol:</strong> {{ user.role | uppercase }}</p>
+    </div>
+  } @else {
+    <p>No has iniciado sesión.</p>
+  }
+</div>

@@ -1,0 +1,23 @@
+/* src/app/pages/profile/profile.css */
+.profile-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.user-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.user-card h2 {
+  color: #2c7a33;
+  margin-bottom: 16px;
+}
+
+.user-card p {
+  margin: 8px 0;
+  color: #4a5568;
+}

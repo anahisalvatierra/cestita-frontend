@@ -1,0 +1,87 @@
+<!-- src/app/components/header/header.html -->
+<header class="fresh-header">
+  <div class="container d-flex align-items-center justify-content-between py-2">
+    <a routerLink="/" class="logo">
+      <span class="logo-text">CESTITA</span>
+      <span class="logo-sub">Verduras Frescas</span>
+    </a>
+
+    <div class="dropdown ms-auto me-3 d-none d-md-block" (click)="toggleMenu()">
+      <button class="btn-menu" type="button">
+        <i class="fas fa-bars me-2"></i>Menú
+      </button>
+      @if (isMenuOpen()) {
+        <ul class="dropdown-menu show">
+          <li><a class="dropdown-item" routerLink="" (click)="closeMenu()"><i class="fas fa-home me-2"></i>Inicio</a></li>
+          <li><a class="dropdown-item" routerLink="/productos" (click)="closeMenu()"><i class="fas fa-carrot me-2"></i>Verduras</a></li>
+          <li><a class="dropdown-item" routerLink="/ordenes" (click)="closeMenu()"><i class="fas fa-history me-2"></i>Órdenes</a></li>
+          <li><a class="dropdown-item" routerLink="/envios" (click)="closeMenu()"><i class="fas fa-truck me-2"></i>Envíos</a></li>
+          <li><hr class="dropdown-divider"></li>
+          
+          @if (isLoggedIn) {
+            <li><a class="dropdown-item text-danger" href="#" (click)="logout()"><i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión</a></li>
+          } @else {
+            <li><a class="dropdown-item" routerLink="/login" (click)="closeMenu()">Iniciar sesión</a></li>
+          }
+        </ul>
+      }
+    </div>
+      <app-cart-summary></app-cart-summary>
+     <!-- ✅ Botón de carrito - solo diseño y texto -->
+<div class="cart-icon">
+  <i class="fas fa-shopping-cart text-dark me-1"></i>
+  <span class="cart-badge">0</span>
+  <span class="cart-label">Mi Carrito (0 ítems)</span>
+</div>
+    <!-- Ícono de usuario con menú desplegable -->
+    <div class="auth-icon" (click)="handleAuthClick()">
+      @if (isLoggedIn) {
+        <i class="fas fa-user text-success"></i>
+        @if (userRole === 'admin') {
+          <span class="badge bg-danger">Admin</span>
+        } @else if (userRole === 'buyer') {
+          <span class="badge bg-info">Comprador</span>
+        } @else if (userRole === 'vendor') {
+          <span class="badge bg-warning">Productor</span>
+        }
+      } @else {
+        <div class="login-required">
+          <i class="fas fa-user text-muted"></i>
+          <span class="login-badge">!</span>
+        </div>
+      }
+    </div>
+
+    <!-- ✅ CORREGIDO: señal con paréntesis -->
+    @if (isUserMenuOpen()) {
+      <div class="user-dropdown-menu">
+        @if (isLoggedIn) {
+          <div class="user-info">
+            <h4>{{ userName }}</h4>
+            <p class="user-role">{{ userRoleLabel }}</p>
+          </div>
+          <div class="user-actions">
+            <a routerLink="/perfil" class="dropdown-item" (click)="closeUserMenu()">
+              <i class="fas fa-user-circle me-2"></i>Mi Perfil
+            </a>
+            <a routerLink="/ordenes" class="dropdown-item" (click)="closeUserMenu()">
+              <i class="fas fa-history me-2"></i>Mis Órdenes
+            </a>
+            <a routerLink="/envios" class="dropdown-item" (click)="closeUserMenu()">
+              <i class="fas fa-truck me-2"></i>Puntos de Entrega
+            </a>
+            <hr>
+            <a href="#" class="dropdown-item text-danger" (click)="logout(); closeUserMenu()">
+              <i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión
+            </a>
+          </div>
+        } @else {
+          <div class="guest-info">
+            <p>No has iniciado sesión</p>
+            <a routerLink="/login" class="btn btn-primary w-100" (click)="closeUserMenu()">Iniciar sesión</a>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</header>

@@ -1,0 +1,68 @@
+<!-- src/app/pages/login/login.html -->
+<div class="login-container">
+  <div class="login-header">
+    <h1>CESTITA</h1>
+    <p>Selecciona tu rol para continuar</p>
+  </div>
+
+  @if (!selectedRole()) {
+    <div class="roles-grid">
+      @for (role of roles; track role.id) {
+        <div class="role-card" (click)="selectRole(role.id)">
+          <div class="role-icon">{{ role.icon }}</div>
+          <h3>{{ role.title }}</h3>
+          <p>{{ role.description }}</p>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="auth-form">
+      @if (selectedRole() === 'admin') {
+        <h2>Administrador</h2>
+        <p class="form-subtitle">¿Nuevo en el sistema?</p>
+        <input type="text" [(ngModel)]="name" placeholder="Nombre completo" required />
+        <input type="email" [(ngModel)]="email" placeholder="Email institucional" required />
+        <input type="password" [(ngModel)]="password" placeholder="Contraseña" required />
+        <button class="btn-submit" (click)="registerAsAdmin()">Crear Cuenta</button>
+
+        <hr class="divider" />
+
+        <p class="form-subtitle">¿Ya tienes cuenta?</p>
+        <input type="email" [(ngModel)]="email" placeholder="Email institucional" required />
+        <input type="password" [(ngModel)]="password" placeholder="Contraseña" required />
+        <button class="btn-secondary" (click)="loginAsAdmin()">Iniciar Sesión</button>
+      } 
+      @else if (selectedRole() === 'buyer') {
+        <h2>Comprador</h2>
+        <p class="form-subtitle">Regístrate para comprar productos frescos</p>
+        <input type="text" [(ngModel)]="name" placeholder="Nombre completo" required />
+        <input type="email" [(ngModel)]="email" placeholder="Tu email" required />
+        <input type="password" [(ngModel)]="password" placeholder="Tu contraseña" required />
+        <button class="btn-submit" (click)="registerAsBuyer()">Registrarse</button>
+
+        <hr class="divider" />
+
+        <p class="form-subtitle">¿Ya tienes cuenta?</p>
+        <input type="email" [(ngModel)]="email" placeholder="Tu email" required />
+        <input type="password" [(ngModel)]="password" placeholder="Tu contraseña" required />
+        <button class="btn-secondary" (click)="loginAsBuyer()">Iniciar Sesión</button>
+      } 
+      @else if (selectedRole() === 'vendor') {
+        <h2>Productor (Verduras / Lácteos)</h2>
+        <p class="form-subtitle">Regístrate para vender en CESTITA</p>
+        <input type="text" [(ngModel)]="name" placeholder="Nombre completo" required />
+        <input type="email" [(ngModel)]="email" placeholder="Email" required />
+        <input type="password" [(ngModel)]="password" placeholder="Contraseña" required />
+        <button class="btn-submit" (click)="registerAsVendor()">Registrarse</button>
+
+        <hr class="divider" />
+
+        <p class="form-subtitle">¿Ya eres productor?</p>
+        <input type="email" [(ngModel)]="email" placeholder="Email" required />
+        <input type="password" [(ngModel)]="password" placeholder="Contraseña" required />
+        <button class="btn-secondary" (click)="loginAsVendor()">Iniciar Sesión</button>
+      }
+      <button class="btn-back" (click)="goBack()">← Volver</button>
+    </div>
+  }
+</div>

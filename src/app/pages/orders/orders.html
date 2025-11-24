@@ -1,0 +1,41 @@
+<!-- src/app/pages/orders/orders.html -->
+<app-header></app-header>
+
+<section class="page-header" style="padding: 20px; text-align: center; background: #f8fafc; margin-top: 0;">
+  <h1 style="color: #2c7a33;">Mis Órdenes</h1>
+  <p>Historial y estado actual de tus compras en CESTITA</p>
+</section>
+
+@if (orders().length === 0) {
+  <div class="empty-state" style="text-align: center; padding: 40px; color: #666;">
+    <i class="fas fa-box-open" style="font-size: 48px; color: #cbd5e0;"></i>
+    <h3 style="margin: 16px 0;">No tienes órdenes aún</h3>
+    <p>¡Compra tus primeras verduras frescas!</p>
+    <a routerLink="/productos" class="btn-primary" 
+       style="display: inline-block; margin-top: 12px; padding: 10px 24px; background: #2c7a33; color: white; text-decoration: none; border-radius: 6px;">
+      Ver productos
+    </a>
+  </div>
+} @else {
+  <div class="orders-grid" style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+    @for (order of orders(); track order.id) {
+      <div class="order-card" style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; background: white; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+        <div class="order-header" style="display: flex; justify-content: space-between; margin-bottom: 12px; color: #4a5568; font-size: 14px;">
+          <span class="order-id">#{{ order.id }}</span>
+          <span class="order-date">{{ order.date }}</span>
+        </div>
+        <div class="order-market" style="display: flex; align-items: center; margin-bottom: 12px; color: #2d3748;">
+          <i class="fas fa-store" style="margin-right: 6px; color: #2c7a33;"></i> {{ order.market }}
+        </div>
+        <div class="order-summary" style="display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 600;">
+          <span>{{ order.items }} productos</span>
+          <span class="order-total" style="color: #e53e3e;">${{ order.total.toFixed(2) }}</span>
+        </div>
+        <div class="order-status" [class]="getStatusClass(order.status)"
+             style="padding: 6px 12px; border-radius: 20px; font-size: 12px; text-align: center; font-weight: bold; color: white; background: #cbd5e0;">
+          {{ order.status }}
+        </div>
+      </div>
+    }
+  </div>
+}

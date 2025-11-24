@@ -1,0 +1,33 @@
+/* src/styles.css */
+@import "leaflet/dist/leaflet.css";
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+/* Tus estilos personalizados */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8fdf9;
+}
+/* src/styles.css */
+
+.products-grid,
+.category-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .products-grid,
+  .category-products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .products-grid,
+  .category-products-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,26 @@
+<!-- src/app/pages/vegetables/vegetables.html -->
+<app-header></app-header>
+
+<div class="vegetables-container">
+  <h1 class="page-title">Mi Cestita</h1>
+  <p class="page-subtitle">Verduras y frutas frescas directo del campo</p>
+
+  @for (category of categories(); track category.name) {
+    <div style="margin-bottom: 30px; background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 20px;">
+      <h2 style="color: #2d3748; margin-top: 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; font-size: 20px;">
+        {{ category.name }}
+      </h2>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: flex-start;">
+        @for (product of category.products; track product.id) {
+          <app-product-card
+            [product]="product"
+            (inactivate)="deactivateProduct(product.id)"
+            (save)="onSaveProduct($event)"
+          />
+        }
+      </div>
+    </div>
+  }
+</div>
+

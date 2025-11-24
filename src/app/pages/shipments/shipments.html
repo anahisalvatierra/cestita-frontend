@@ -1,0 +1,32 @@
+<!-- src/app/pages/shipments/shipments.html -->
+<app-header></app-header>
+
+<section class="page-header" style="padding: 20px; text-align: center; background: #f8fafc; margin-top: 0;">
+  <h1 style="color: #2c7a33;">Puntos de Entrega</h1>
+  <p>Retira tu pedido en cualquiera de nuestros mercados afiliados en Cochabamba</p>
+</section>
+
+<div class="markets-grid" style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
+  @for (market of markets; track market.id) {
+    <div class="market-card" style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center;">
+      <div class="market-icon" style="font-size: 32px; color: #2c7a33; margin-bottom: 12px;">
+        <i class="fas fa-store"></i>
+      </div>
+      <h3 style="margin: 12px 0; color: #1a202c;">{{ market.name }}</h3>
+      <p class="market-address" style="color: #4a5568; margin: 8px 0; font-size: 14px;">
+        <i class="fas fa-map-marker-alt" style="margin-right: 6px; color: #2c7a33;"></i> {{ market.address }}
+      </p>
+      <p class="market-schedule" style="color: #718096; margin: 8px 0; font-size: 14px;">
+        <i class="fas fa-clock" style="margin-right: 6px; color: #2c7a33;"></i> {{ market.schedule }}
+      </p>
+      <a 
+        href="https://www.google.com/maps?q={{ market.lat }},{{ market.lng }}" 
+        target="_blank"
+        class="btn-map"
+        style="display: inline-block; margin-top: 16px; padding: 8px 16px; background: #2c7a33; color: white; text-decoration: none; border-radius: 6px; font-size: 14px;"
+      >
+        Ver en Google Maps
+      </a>
+    </div>
+  }
+</div>

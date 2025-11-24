@@ -1,0 +1,12 @@
+<!-- src/app/pages/home/home.html -->
+<app-header></app-header>
+
+<div class="home-container">
+  <h1>Bienvenido a MI MERCADITO</h1>
+  <p>Productos destacados hoy:</p>
+
+  @for (cat of categories(); track cat.name) {
+    <app-vegetable-category [category]="cat"></app-vegetable-category>
+  }
+</div>
+

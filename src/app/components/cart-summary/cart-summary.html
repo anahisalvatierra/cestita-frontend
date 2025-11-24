@@ -1,0 +1,39 @@
+<!-- src/app/components/cart-summary/cart-summary.html -->
+<div class="cart-summary">
+  <h3>🛒 Mi Carrito ({{ itemCount() }} ítems)</h3>
+  <div class="cart-items">
+    @if (cartItems$().length === 0) {
+      <p class="empty">Tu carrito está vacío.</p>
+    } @else {
+      <ul>
+        @for (item of cartItems$(); track item.product.id) {
+          <li class="cart-item">
+            <div class="item-info">
+              <strong>{{ item.product.name }}</strong>
+              <span>${{ item.product.price.toFixed(2) }} x {{ item.quantity }}</span>
+            </div>
+            <div class="item-actions">
+              <input 
+                type="number" 
+                min="1" 
+                [value]="item.quantity" 
+                (change)="updateQuantity(item.product.id, $event)"
+                class="quantity-input"
+              />
+              <button (click)="removeItem(item.product.id)" class="btn-remove">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+      <div class="cart-total">
+        <strong>Total:</strong> ${{ total() }}
+      </div>
+      <div class="cart-buttons">
+        <button (click)="clearCart()" class="btn-clear">Vaciar</button>
+        <button class="btn-checkout">Finalizar compra</button>
+      </div>
+    }
+  </div>
+</div>

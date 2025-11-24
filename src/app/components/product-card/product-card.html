@@ -1,0 +1,75 @@
+<div class="product-card" [class.inactive]="product.inactive">
+  <div class="product-image-container">
+    @if (product.image && product.image !== '') {
+      <img [ngSrc]="product.image" fill alt="{{ product.name }}" class="product-image" />
+    } @else {
+      <div class="placeholder-image">
+        <i class="fas fa-carrot"></i>
+      </div>
+    }
+  </div>
+
+  <div class="product-info">
+    <!-- Modo lectura -->
+    @if (!isEditing()) {
+      <h3 class="product-name">{{ product.name }}</h3>
+      <div class="product-price">
+        <span class="price-value">${{ product.price.toFixed(2) }}</span>
+        <span class="price-unit">/unidad</span>
+      </div>
+      <p style="font-size: 12px; color: #718096; margin-top: 6px;">
+        Stock: {{ product.stock }}
+      </p>
+    }
+
+    <!-- Modo edición -->
+    @if (isEditing()) {
+      <h3 class="product-name">{{ product.name }}</h3>
+      <div style="margin-top: 8px;">
+        <label style="font-size: 12px; color: #4a5568;">Precio ($)</label>
+        <input 
+          type="number" 
+          step="0.01" 
+          min="0" 
+          [(ngModel)]="editForm.price" 
+          class="edit-input"
+        />
+      </div>
+      <div style="margin-top: 8px;">
+        <label style="font-size: 12px; color: #4a5568;">Stock</label>
+        <input 
+          type="number" 
+          min="0" 
+          [(ngModel)]="editForm.stock" 
+          class="edit-input"
+        />
+      </div>
+    }
+
+    <div class="product-actions">
+      @if (!product.inactive) {
+        <button class="btn-add" (click)="onAddToCart()">
+          <i class="fas fa-shopping-cart"></i> Agregar a carrito
+        </button>
+
+        @if (authService.currentUser()?.role === 'admin' || authService.currentUser()?.role === 'vendor') {
+          @if (!isEditing()) {
+            <button class="btn-edit" (click)="startEditing()">
+              <i class="fas fa-edit"></i> Editar
+            </button>
+            <button class="btn-inactivate" (click)="onInactivate()">
+              <i class="fas fa-ban"></i> Inactivar
+            </button>
+          } @else {
+            <button class="btn-save" (click)="saveEdit()">
+              <i class="fas fa-check"></i> Guardar
+            </button>
+            <button class="btn-cancel" (click)="cancelEdit()">
+              <i class="fas fa-times"></i> Cancelar
+            </button>
+          }
+        }
+      }
+    </div>
+  </div>
+</div>

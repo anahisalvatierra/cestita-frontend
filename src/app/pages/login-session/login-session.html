@@ -1,0 +1,29 @@
+<!-- src/app/pages/login-session/login-session.html -->
+<div class="login-session-container">
+  <div class="login-form">
+    <h2>Iniciar Sesión</h2>
+    <p>Ingresa tus credenciales para acceder a tu cuenta</p>
+
+    <input 
+      type="email" 
+      [(ngModel)]="email" 
+      placeholder="Email" 
+      required 
+    />
+    <input 
+      type="password" 
+      [(ngModel)]="password" 
+      placeholder="Contraseña" 
+      required 
+    />
+
+    <button class="btn-login" (click)="login()" [disabled]="isLoading">
+      {{ isLoading ? 'Iniciando...' : 'Ingresar' }}
+    </button>
+
+    <div class="login-footer">
+      <p>¿No tienes cuenta? <a routerLink="/login">Regístrate aquí</a></p>
+      <a routerLink="/">← Volver al inicio</a>
+    </div>
+  </div>
+</div>

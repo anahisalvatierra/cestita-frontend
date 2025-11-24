@@ -1,0 +1,23 @@
+# Angular
+/dist
+/tmp
+/out-tsc
+/node_modules
+/npm-debug.log
+.DS_Store
+.angular
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Others
+.DS_Store
+Thumbs.db
